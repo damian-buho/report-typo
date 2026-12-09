@@ -43,5 +43,5 @@ keywords:
   - webhook
 license: MIT
 repository-code: https://kiota.ch/damian-buho/report-typo
-version: 0.3.11
-date-released: "2026-12-06"
+version: 0.3.12
+date-released: "2026-12-09"
