@@ -291,6 +291,14 @@ Format shell scripts with shfmt
 
 > Image: D9T_GO_TOOLS_IMAGE
 
+### `usage-capture`
+
+Capture each declared --help into docs/usage.d
+
+`.makefile/core/scripts/usage-capture.sh --default-lang=${org.projectfile.i18n.default-language} ${org.projectfile.i18n.languages[]}`
+
+> Image: host runner
+
 ### `yamlfmt`
 
 Format YAML files with yamlfmt
@@ -891,6 +899,14 @@ Verify every file carries licence information (REUSE)
 
 > Image: D9T_PYTHON_TOOLS_IMAGE
 
+### `usage-check`
+
+Verify the committed --help captures match the declared executable
+
+`.makefile/core/scripts/usage-capture.sh --check --default-lang=${org.projectfile.i18n.default-language} ${org.projectfile.i18n.languages[]}`
+
+> Image: PF_CLI_IMAGE
+
 ### `vacuum`
 
 Lint the OpenAPI specification
@@ -928,6 +944,12 @@ Regenerate docs/how-to/MAKEFILE.md from the #@ help annotations
 ### `m6e-update`
 
 Update the .makefile/ submodules, then regenerate docs/how-to/MAKEFILE.md
+
+### `m6e-update-and-commit`
+
+Update and commit the .makefile/ submodules in one step
+
+> *Internal target*
 
 ### `pf-bridge-list`
 
@@ -992,14 +1014,6 @@ Delete every report under the reports directory
 ### `wipe`
 
 Wipe — clean plus every destructive teardown the bolt-ons declare, reports last
-
-## Meta
-
-### `m6e-update-and-commit`
-
-Update and commit the .makefile/ submodules in one step
-
-> *Internal target*
 
 ## Release
 
