@@ -17,8 +17,8 @@ export function isTrigger(event: Pick<KeyboardEvent, 'ctrlKey' | 'metaKey' | 'ke
 }
 
 /** Reports whether the event target is a field the reader is typing in. */
-export function isEditable(target: EventTarget | null): boolean {
-  const element = target as Partial<Element> | null
+export function isEditable(target: EventTarget | undefined): boolean {
+  const element = target as Partial<Element> | undefined
   return Boolean(element?.closest?.(EDITABLE))
 }
 
@@ -69,7 +69,7 @@ function renderedTextNodes(scope: Node): Text[] {
 }
 
 /** Reads the current selection and its surrounding text from the page. */
-export function capture(selection: Selection | null, max: number): Draft | undefined {
+export function capture(selection: Selection | undefined, max: number): Draft | undefined {
   if (!selection || selection.isCollapsed || selection.rangeCount === 0) return
   const range = selection.getRangeAt(0)
   const common = range.commonAncestorContainer

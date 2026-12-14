@@ -28,8 +28,8 @@ export interface Confirmation {
   comment?: string
 }
 
-/** Shows a draft to the reader; resolves null or undefined when they cancel. */
-export type Ui = (draft: Draft) => Promise<Confirmation | null | undefined>
+/** Shows a draft to the reader; resolves undefined when they cancel. */
+export type Ui = (draft: Draft) => Promise<Confirmation | undefined>
 
 /** Delivers one report; rejects when it was not delivered. */
 export type Send = (report: TypoReport) => Promise<void>

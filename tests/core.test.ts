@@ -176,7 +176,7 @@ describe('reportTypo', () => {
       send,
       ui: async () => {
         calls += 1
-        return null
+        return undefined
       }
     })
     const event = press(dom.document)
@@ -233,7 +233,7 @@ describe('reportTypo', () => {
   it('does not send when the reader cancels', async () => {
     dom.document.body.innerHTML = page
     select(dom, 'p', 10, 15)
-    const stop = create(catalog)({ send, ui: async () => null })
+    const stop = create(catalog)({ send, ui: async () => undefined })
     press(dom.document)
     await tick()
     assert.equal(reports.length, 0)
@@ -375,7 +375,10 @@ describe('resolveUrl', () => {
     const url = resolveUrl(() => 'not a url', location as unknown as Location)
     assert.equal(url, 'https://example.com/a')
     assert.equal(debug.mock.callCount(), 1)
-    assert.equal(debug.mock.calls[0]?.arguments[0], 'report-typo: invalid url option, falling back to path')
+    assert.equal(
+      debug.mock.calls[0]?.arguments[0],
+      'report-typo: invalid url option, falling back to path'
+    )
     assert.deepEqual(debug.mock.calls[0]?.arguments[1], { value: 'not a url' })
     mock.restoreAll()
   })
@@ -386,7 +389,10 @@ describe('resolveUrl', () => {
     const url = resolveUrl(() => 'ftp://example.com/b', location as unknown as Location)
     assert.equal(url, 'https://example.com/a')
     assert.equal(debug.mock.callCount(), 1)
-    assert.equal(debug.mock.calls[0]?.arguments[0], 'report-typo: invalid url option, falling back to path')
+    assert.equal(
+      debug.mock.calls[0]?.arguments[0],
+      'report-typo: invalid url option, falling back to path'
+    )
     assert.deepEqual(debug.mock.calls[0]?.arguments[1], { value: 'ftp://example.com/b' })
     mock.restoreAll()
   })
@@ -397,7 +403,10 @@ describe('resolveUrl', () => {
     const url = resolveUrl(() => 'http://', location as unknown as Location)
     assert.equal(url, 'https://example.com/a')
     assert.equal(debug.mock.callCount(), 1)
-    assert.equal(debug.mock.calls[0]?.arguments[0], 'report-typo: invalid url option, falling back to path')
+    assert.equal(
+      debug.mock.calls[0]?.arguments[0],
+      'report-typo: invalid url option, falling back to path'
+    )
     assert.deepEqual(debug.mock.calls[0]?.arguments[1], { value: 'http://' })
     mock.restoreAll()
   })
@@ -415,12 +424,20 @@ describe('resolveUrl', () => {
   })
 
   it('handles full option', () => {
-    const location = { href: 'https://example.com/a?x=1#h', origin: 'https://example.com', pathname: '/a' }
+    const location = {
+      href: 'https://example.com/a?x=1#h',
+      origin: 'https://example.com',
+      pathname: '/a'
+    }
     assert.equal(resolveUrl('full', location as unknown as Location), 'https://example.com/a?x=1')
   })
 
   it('strips hash and lone question mark from full option', () => {
-    const location = { href: 'https://example.com/a?#', origin: 'https://example.com', pathname: '/a' }
+    const location = {
+      href: 'https://example.com/a?#',
+      origin: 'https://example.com',
+      pathname: '/a'
+    }
     assert.equal(resolveUrl('full', location as unknown as Location), 'https://example.com/a')
   })
 

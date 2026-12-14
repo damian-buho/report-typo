@@ -32,7 +32,7 @@ describe('isEditable', () => {
     assert.equal(isEditable(field as unknown as EventTarget), true)
     assert.equal(isEditable({ closest: () => {} } as unknown as EventTarget), false)
     assert.equal(isEditable({} as EventTarget), false)
-    assert.equal(isEditable(null), false)
+    assert.equal(isEditable(undefined), false)
   })
 })
 
@@ -101,7 +101,7 @@ describe('capture', () => {
   it('returns nothing without a selection', () => {
     const dom = mountDom()
     dom.document.body.innerHTML = page
-    assert.equal(capture(null, 256), undefined)
+    assert.equal(capture(undefined, 256), undefined)
     assert.equal(capture(dom.window.getSelection() as unknown as Selection, 256), undefined)
     dom.restore()
   })
@@ -152,7 +152,11 @@ describe('capture', () => {
       toString: () => 'brown'
       // no comparePoint
     }
-    const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range as unknown as Range }
+    const selection = {
+      isCollapsed: false,
+      rangeCount: 1,
+      getRangeAt: () => range as unknown as Range
+    }
     const draft = capture(selection as unknown as Selection, 256)
     assert.ok(draft)
     assert.equal(draft.selection, 'brown')
@@ -203,7 +207,11 @@ describe('capture', () => {
     const range = dom.document.createRange()
     range.setStart(visible, 0)
     range.setEnd(hidden, 6)
-    const selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => range as unknown as Range }
+    const selection = {
+      isCollapsed: false,
+      rangeCount: 1,
+      getRangeAt: () => range as unknown as Range
+    }
     const draft = capture(selection as unknown as Selection, 256)
     assert.ok(draft)
     assert.equal(draft.selection, 'visible')

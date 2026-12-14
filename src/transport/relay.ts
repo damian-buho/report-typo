@@ -19,7 +19,7 @@ const post = (endpoint: string, report: TypoReport): Promise<Response> =>
   })
 
 /** Milliseconds to wait on a `Retry-After` header, with up to 50% jitter; 1 s when absent or a date. */
-export function retryAfterMs(header: string | null, random = Math.random): number {
+export function retryAfterMs(header: string | undefined, random = Math.random): number {
   const seconds = Number(header)
   return (Number.isFinite(seconds) && seconds > 0 ? seconds : 1) * 1000 * (1 + random() / 2)
 }
@@ -29,7 +29,7 @@ export function relay(endpoint: string): Send {
   return async report => {
     let response = await post(endpoint, report)
     if (response.status === 429) {
-      const wait = retryAfterMs(response.headers.get('Retry-After'))
+      const wait = retryAfterMs(response.headers.get('Retry-After') ?? undefined)
       console.debug('report-typo: relay busy, retrying', { status: response.status, wait })
       await new Promise(resolve => setTimeout(resolve, wait))
       response = await post(endpoint, report)

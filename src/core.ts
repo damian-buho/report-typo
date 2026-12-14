@@ -59,7 +59,7 @@ export function resolveUrl(
   switch (option) {
     case 'full': {
       const parsed = new URL(location.href)
-          return parsed.origin + parsed.pathname + parsed.search
+      return parsed.origin + parsed.pathname + parsed.search
     }
     case 'origin': {
       return location.origin
@@ -85,7 +85,9 @@ export function create(catalog: Record<string, Messages>) {
     if (!endpoint && !options.send) throw new TypeError('report-typo: set `endpoint` or `send`')
     let send: Send
     if (options.send) send = options.send
-    else send = transport === 'webhook' ? webhook(endpoint as string, format) : relay(endpoint as string)
+    else
+      send =
+        transport === 'webhook' ? webhook(endpoint as string, format) : relay(endpoint as string)
     const pageLang = document.documentElement.lang
     const [locale, messages] = pick(catalog, options.locale ?? (pageLang || navigator.language))
     const ui = options.ui ?? (draft => confirm(draft, messages, locale, comment))
@@ -93,9 +95,9 @@ export function create(catalog: Record<string, Messages>) {
     let isOpen = false
     const onKey = async (event: KeyboardEvent): Promise<void> => {
       if (!isTrigger(event)) return
-      if (isEditable(event.target))
+      if (isEditable(event.target ?? undefined))
         return debug('ignored in an editable field', { target: event.target })
-      const draft = capture(getSelection(), maxSelection)
+      const draft = capture(getSelection() ?? undefined, maxSelection)
       if (!draft) return debug('ignored without a selection', { maxSelection })
       const wait = last + cooldownMs - Date.now()
       if (wait > 0) return debug('ignored while cooling down', { wait })
