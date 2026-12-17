@@ -77,7 +77,7 @@ jobs:
           env: |-
             CI_IGNORE_VULNERABILITIES=${{ vars.CI_IGNORE_VULNERABILITIES }}
             M6E_SHARED_CACHE=Y
-          mounts: /app/data/ci-cache/grype-db:/app/.cache/grype:rw
+          mounts: /app/data/ci-cache/grype:/app/.cache/grype:rw
       - name: npm-project-audit
         if: vars.CI_SKIP_SOURCE_IS_SECURE != 'true' && vars.CI_SKIP_NPM_PROJECT_AUDIT != 'true'
         uses: projectfile/actions/run-tool@5ebde8f75c211a8847388e668bc47b0b34a26ac6 # v1
@@ -108,7 +108,7 @@ jobs:
             CI_IGNORE_VULNERABILITIES=${{ vars.CI_IGNORE_VULNERABILITIES }}
             M6E_SHARED_CACHE=Y
             TRIVY_CACHE_BACKEND
-          mounts: /app/data/ci-cache/trivy-db:/app/.cache/trivy:rw
+          mounts: /app/data/ci-cache/trivy:/app/.cache/trivy:rw
       - uses: forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         if: ${{ always() }}
         with:
