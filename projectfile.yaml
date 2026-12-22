@@ -131,7 +131,7 @@ org:
           - tsconfig.tsbuildinfo
           - yarn-debug.log*
           - yarn-error.log*
-    status: experimental
+    status: maintained
 repositories:
   - branch: main
     role: origin
