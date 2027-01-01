@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-import es from '../../locales/es/translation.json'
+import messages from '../../locales/es/translation.json'
 import { create } from '../core.js'
 
 export type { Options } from '../core.js'
@@ -11,4 +11,4 @@ export { relay } from '../transport/relay.js'
 export { webhook, type Format } from '../transport/webhook.js'
 
 /** Starts listening for Ctrl+Enter and returns the function that stops it. */
-export const reportTypo = create({ es })
+export const reportTypo = create({ es: messages })

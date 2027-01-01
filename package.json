@@ -14,13 +14,201 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/en.js"
     },
+    "./ar": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ar.js"
+    },
+    "./az": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/az.js"
+    },
+    "./be": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/be.js"
+    },
+    "./bg": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/bg.js"
+    },
+    "./bn": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/bn.js"
+    },
+    "./bs": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/bs.js"
+    },
+    "./cs": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/cs.js"
+    },
+    "./da": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/da.js"
+    },
+    "./de": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/de.js"
+    },
+    "./el": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/el.js"
+    },
     "./es": {
       "types": "./dist/index.d.ts",
       "import": "./dist/es.js"
     },
+    "./et": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/et.js"
+    },
+    "./fi": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/fi.js"
+    },
+    "./fr": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/fr.js"
+    },
+    "./he": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/he.js"
+    },
+    "./hi": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/hi.js"
+    },
+    "./hr": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/hr.js"
+    },
+    "./hu": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/hu.js"
+    },
+    "./hy": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/hy.js"
+    },
+    "./id": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/id.js"
+    },
+    "./is": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/is.js"
+    },
+    "./it": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/it.js"
+    },
+    "./ja": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ja.js"
+    },
+    "./ka": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ka.js"
+    },
+    "./kk": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/kk.js"
+    },
+    "./ko": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ko.js"
+    },
+    "./ky": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ky.js"
+    },
+    "./lt": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/lt.js"
+    },
+    "./lv": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/lv.js"
+    },
+    "./mk": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/mk.js"
+    },
+    "./nb": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/nb.js"
+    },
+    "./nl": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/nl.js"
+    },
+    "./pl": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/pl.js"
+    },
+    "./pt": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/pt.js"
+    },
+    "./ro": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ro.js"
+    },
+    "./sk": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sk.js"
+    },
+    "./sl": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sl.js"
+    },
+    "./sq": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sq.js"
+    },
+    "./sr": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sr.js"
+    },
+    "./sv": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sv.js"
+    },
+    "./tg": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tg.js"
+    },
+    "./th": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/th.js"
+    },
+    "./tk": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tk.js"
+    },
+    "./tr": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tr.js"
+    },
     "./uk": {
       "types": "./dist/index.d.ts",
       "import": "./dist/uk.js"
+    },
+    "./ur": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ur.js"
+    },
+    "./uz": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/uz.js"
+    },
+    "./vi": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vi.js"
+    },
+    "./zh": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/zh.js"
     }
   },
   "files": [
@@ -125,7 +313,7 @@
   "size-limit": [
     {
       "path": "./dist/index.js",
-      "limit": "3.5 kB",
+      "limit": "7.5 kB",
       "gzip": true
     }
   ],

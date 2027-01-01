@@ -1,0 +1,8 @@
+{
+  "dir": "ltr",
+  "title": "Gépelt hiba jelentése",
+  "send": "Küldés",
+  "cancel": "Mégse",
+  "comment": "Megjegyzés (nem kötelező)",
+  "commentPlaceholder": "Mit kellene írnia?"
+}

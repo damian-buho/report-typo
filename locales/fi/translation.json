@@ -1,0 +1,8 @@
+{
+  "dir": "ltr",
+  "title": "Ilmoita kirjoitusvirheestä",
+  "send": "Lähetä",
+  "cancel": "Peruuta",
+  "comment": "Kommentti (valinnainen)",
+  "commentPlaceholder": "Mitä sen pitäisi sanoa?"
+}

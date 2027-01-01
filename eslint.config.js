@@ -33,7 +33,8 @@ export default tseslint.config(
       ecmaVersion: 2024,
       sourceType: 'module',
       globals: {
-        ...globals.browser, ...globals.node
+        ...globals.browser,
+        ...globals.node
       }
     },
     rules: {
@@ -78,6 +79,13 @@ export default tseslint.config(
     files: ['*.config.{js,ts}'],
     rules: {
       'unicorn/no-top-level-side-effects': 'off'
+    }
+  },
+  {
+    // `el` is Greek's ISO 639-1 code, not an abbreviation of "element"
+    files: ['src/entries/el.ts'],
+    rules: {
+      'unicorn/name-replacements': ['error', { checkFilenames: false }]
     }
   }
 )
