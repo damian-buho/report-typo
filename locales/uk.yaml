@@ -1,9 +1,0 @@
-# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
-#
-# SPDX-License-Identifier: MIT
-dir: ltr
-title: Повідомити про одруківку
-send: Надіслати
-cancel: Скасувати
-comment: Коментар (необов’язково)
-commentPlaceholder: Як має бути?

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-import en from '../../locales/en.yaml'
+import en from '../../locales/en/translation.json'
 import { create } from '../core.js'
 
 export type { Options } from '../core.js'

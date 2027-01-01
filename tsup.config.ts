@@ -2,18 +2,38 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import type { PluginBuild } from 'esbuild'
-import { parse as loadYaml } from 'yaml'
+import { createInstance } from 'i18next'
+import FSBackend, { type FsBackendOptions } from 'i18next-fs-backend'
 import { defineConfig } from 'tsup'
 
-const yamlPlugin = {
-  name: 'yaml',
+const i18n = createInstance()
+const ready = i18n.use(FSBackend).init<FsBackendOptions>({
+  lng: 'en',
+  fallbackLng: 'en',
+  preload: ['en', 'es', 'uk'],
+  supportedLngs: ['en', 'es', 'uk'],
+  ns: ['translation'],
+  defaultNS: 'translation',
+  initAsync: false,
+  backend: {
+    loadPath: path.join(process.cwd(), 'locales', '{{lng}}', '{{ns}}.json')
+  }
+})
+
+const i18nextPlugin = {
+  name: 'i18next',
   setup(build: PluginBuild) {
-    build.onLoad({ filter: /\.ya?ml$/, namespace: 'file' }, async (a: { path: string }) => ({
-      contents: `export default ${JSON.stringify(loadYaml(readFileSync(a.path, 'utf8')))}`,
-      loader: 'js'
-    }))
+    build.onLoad(
+      { filter: /locales[\\/][^\\/]+[\\/]translation\.json$/, namespace: 'file' },
+      async (a: { path: string }) => {
+        await ready
+        const locale = path.basename(path.dirname(a.path))
+        const messages = i18n.getResourceBundle(locale, 'translation')
+        return { contents: `export default ${JSON.stringify(messages)}`, loader: 'js' }
+      }
+    )
   }
 }
 
@@ -21,7 +41,7 @@ const shared = {
   format: ['esm'] as const,
   dts: false,
   target: 'es2022' as const,
-  esbuildPlugins: [yamlPlugin]
+  esbuildPlugins: [i18nextPlugin]
 }
 
 export default defineConfig(

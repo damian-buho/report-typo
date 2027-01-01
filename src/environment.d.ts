@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-declare module '*.yaml' {
+declare module '*.json' {
   const messages: import('./types.js').Messages
   export default messages
 }

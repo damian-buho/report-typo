@@ -5,7 +5,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { confirm } from '../src/dialog.js'
-import en from '../locales/en.yaml'
+import en from '../locales/en/translation.json'
 import { created, mountDom } from './dom.js'
 import { outcome } from './async.js'
 
